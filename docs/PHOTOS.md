@@ -5,9 +5,10 @@ Photos prises sur Unsplash. Leur licence permet l'usage commercial gratuit : htt
 | Fichier | Auteur | Page |
 |---|---|---|
 | classe | Ben White | https://unsplash.com/photos/83tkHLPgg2Q |
-| arrivee | TopSphere Media | https://unsplash.com/photos/oOHBxlGADx4 |
+| campus | Iwaria Inc. | https://unsplash.com/photos/vWqBjWbc_H4 |
+| equipe | Ninthgrid | https://unsplash.com/photos/wW-2WGAPoDA |
+| etudiante | Oluwaseyi Akinlolu | https://unsplash.com/photos/dPQBwZ6d-NU |
 | enseignante | Emmanuel Ikwuegbu | https://unsplash.com/photos/VC6MGt9ZoBA |
-| enfant | John Onaeko | https://unsplash.com/photos/tEkzX4YZack |
 | parent | Good Faces | https://unsplash.com/photos/DavJROC1lBM |
 | mains | Emmanuel Ikwuegbu | https://unsplash.com/photos/M-4lFg1Xfag |
 

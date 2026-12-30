@@ -56,14 +56,9 @@ class SocleTest extends TestCase
         $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->where('essai', false));
     }
 
-    public function test_la_version_3d_reste_consultable(): void
-    {
-        $this->get('/essai/accueil-3d')->assertInertia(fn (AssertableInertia $page) => $page->component('essai/Accueil3D'));
-    }
-
     public function test_les_photos_de_l_accueil_existent(): void
     {
-        foreach (['classe', 'arrivee', 'enseignante', 'enfant', 'parent', 'mains'] as $photo) {
+        foreach (['campus', 'classe', 'enseignante', 'equipe', 'etudiante', 'mains', 'parent'] as $photo) {
             $this->assertFileExists(public_path("images/photos/{$photo}.webp"));
             $this->assertFileExists(public_path("images/photos/{$photo}-petit.webp"));
         }

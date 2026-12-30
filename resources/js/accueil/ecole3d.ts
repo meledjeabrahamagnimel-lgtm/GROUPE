@@ -7,8 +7,8 @@ import { creerPersonnages } from './personnages';
 
 /** Étapes de la journée : place de la caméra, point regardé, couleur du ciel, force du soleil. */
 const etapes = [
-    { oeil: [27, 20.5, 34.5], vise: [0, 0, 0], ciel: '#fff1cf', soleil: 1.9 },
-    { oeil: [6.4, 5.2, 19.5], vise: [0, 1.2, 6], ciel: '#ffe9b8', soleil: 2 },
+    { oeil: [27, 20.5, 34.5], vise: [0, 0, 0], ciel: '#ffcb47', soleil: 1.9 },
+    { oeil: [6.4, 5.2, 19.5], vise: [0, 1.2, 6], ciel: '#ffd873', soleil: 2 },
     { oeil: [-3.6, 4.9, 7.2], vise: [-8.9, 0.9, -0.8], ciel: '#d9ecff', soleil: 2.1 },
     { oeil: [6.1, 2.2, 9.3], vise: [4.1, 0.95, 4.6], ciel: '#d3ebfb', soleil: 2.1 },
     { oeil: [4.2, 4.6, 8], vise: [9.3, 0.95, -0.6], ciel: '#e3f1ff', soleil: 2 },
@@ -215,7 +215,8 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
     const scene = new Scene();
     const ciel = new Color(etapes[0].ciel);
     scene.background = ciel;
-    scene.fog = new Fog(ciel, 45, 90);
+    const brume = new Fog(ciel, 45, 90);
+    scene.fog = brume;
     const camera = new PerspectiveCamera(30, 1, 0.5, 120);
 
     const hemisphere = new HemisphereLight('#ffffff', '#d8c7a4', 1.3);
@@ -229,7 +230,7 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
     const { mailles, vitres } = decor();
     const gens = creerPersonnages();
     const bulles = [
-        { image: bulle('Note d’Awa', '16,25 / 20'), place: [39.6, 2.25, -0.35], scene: 5 },
+        { image: bulle('Reçu', '75 000 F'), place: [39.6, 2.25, -0.35], scene: 5 },
     ];
     // Les notes partent du professeur vers chaque élève.
     const cibles = [-1, 0.6, 2.2].flatMap((z) => [-11, -9, -7].map((x) => [x, z + 0.4]));
@@ -274,7 +275,7 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
         const { clientWidth: l, clientHeight: h } = toile;
         const accueil = 1 - MathUtils.smoothstep(x, 0.2, 0.85);
         if (bureau) camera.setViewOffset(l, h, -l * MathUtils.lerp(0.17, 0.2, accueil), 0, l, h);
-        else camera.setViewOffset(l, h, 0, h * MathUtils.lerp(0.17, -0.2, accueil), l, h);
+        else camera.setViewOffset(l, h, 0, h * MathUtils.lerp(0.17, -0.27, accueil), l, h);
 
         teinteA.set(e.ciel).lerp(teinteB.set(s.ciel), f);
         ciel.copy(teinteA);
@@ -323,6 +324,9 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
         camera.aspect = l / h;
         bureau = l >= 768;
         recul = camera.aspect < 1.5 ? Math.min(1.5 / camera.aspect, 2.1) * (bureau ? 1 : 0.92) : 1.06;
+        // La brume suit le recul de la caméra, sinon l'école s'efface sur téléphone.
+        brume.near = 45 * recul;
+        brume.far = 90 * recul;
         camera.updateProjectionMatrix();
         dessiner();
     });

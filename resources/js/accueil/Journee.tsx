@@ -10,57 +10,70 @@ const Ligne = ({ nom, detail, fin }: { nom: string; detail: string; fin: ReactNo
         <Avatar nom={nom} />
         <div className="min-w-0 flex-1 leading-tight">
             <b className="block font-semibold">{nom}</b>
-            <span className="text-[0.94rem] text-gris">{detail}</span>
+            <span className="text-[0.86rem] text-gris">{detail}</span>
         </div>
         {fin}
     </div>
 );
 
+const Bon = ({ icone, children }: { icone: string; children: ReactNode }) => (
+    <p className="mt-1 flex items-center gap-2.5 rounded-xl bg-vert-pale px-4 py-3 font-semibold text-vert">
+        <Icone nom={icone} /> {children}
+    </p>
+);
+
 const moments = [
     {
         heure: '7 h 30',
-        titre: 'Awa arrive à l’école',
-        texte: 'L’appel est fait. Si un élève manque, ses parents le savent tout de suite.',
+        titre: 'À l’entrée, l’appel se fait tout seul',
+        texte: 'QR code, empreinte ou liste à cocher : vous choisissez. Dix minutes après le début du cours, les absents sont marqués.',
         apercu: (
             <>
-                <Ligne nom="Awa" detail="6e1, arrivée à 7 h 24" fin={<b className="text-vert">Présente</b>} />
-                <Ligne nom="Karim" detail="Message envoyé à sa mère" fin={<b className="text-danger">Absent</b>} />
+                <div className="grid grid-cols-2 gap-3 border-t border-trait py-4">
+                    <p>
+                        <b className="block font-titre text-3xl font-extrabold">1 218</b> présents
+                    </p>
+                    <p>
+                        <b className="block font-titre text-3xl font-extrabold text-danger">30</b> absents
+                    </p>
+                </div>
+                <Bon icone="messages">30 familles prévenues</Bon>
             </>
         ),
     },
     {
         heure: '10 h',
-        titre: 'Le professeur publie les notes',
-        texte: 'Il les saisit en classe. La moyenne et le rang se calculent seuls.',
+        titre: 'Les notes ne passent plus par le bureau',
+        texte: 'Le professeur saisit depuis sa classe. Moyennes, rangs et bulletins se calculent avec vos coefficients.',
         apercu: (
             <>
-                <Ligne nom="Awa" detail="SVT, interrogation" fin={<b className="text-xl">16,25</b>} />
-                <Ligne nom="Issouf" detail="SVT, interrogation" fin={<b className="text-xl">12,50</b>} />
-                <p className="flex items-center justify-center gap-2 rounded-xl bg-vert-pale p-3 font-semibold text-vert">
-                    <Icone nom="appel" /> Notes publiées
-                </p>
+                <Ligne nom="SVT" detail="6e1, 39 élèves" fin={<b className="text-vert">Publié</b>} />
+                <Ligne nom="Maths" detail="4e1, 38 élèves" fin={<b className="text-or-texte">En cours</b>} />
+                <Bon icone="document">29 bulletins prêts sur 32</Bon>
             </>
         ),
     },
     {
         heure: '10 h 15',
-        titre: 'Les téléphones restent rangés',
-        texte: 'À la récréation, Awa discute avec une amie. Sa note l’attend à la maison.',
+        titre: 'Pendant la récréation, vous décidez',
+        texte: 'Le directeur trouve sur un seul écran ce qui attend sa réponse.',
         apercu: (
             <>
-                <Ligne nom="SVT" detail="Note publiée à 10 h" fin={<span className="font-medium text-vert">En ligne</span>} />
+                <Ligne nom="Bulletins" detail="3 classes à valider" fin={<b className="text-or-texte">Valider</b>} />
+                <Ligne nom="Congé" detail="Un professeur, 3 jours" fin={<b className="text-or-texte">Examiner</b>} />
+                <Ligne nom="Remise" detail="45 000 F demandés" fin={<b className="text-or-texte">Examiner</b>} />
             </>
         ),
     },
     {
         heure: '14 h',
-        titre: 'Le secrétariat retrouve son dossier',
-        texte: 'Extrait, photo, bulletins : les vrais fichiers sont rangés et prêts à imprimer.',
+        titre: 'Le secrétariat ouvre un dossier, pas une armoire',
+        texte: 'Extraits, photos, bulletins : les vrais fichiers sont rangés par élève, prêts à imprimer.',
         apercu: (
-            <div className="grid grid-cols-3 gap-2 border-t border-trait pt-4 text-center text-[0.94rem] font-semibold">
+            <div className="grid grid-cols-3 gap-2 border-t border-trait pt-4 text-center text-[0.88rem] font-semibold">
                 {['État civil', 'Photos', 'Bulletins'].map((nom) => (
                     <div key={nom} className="rounded-xl bg-vif-pale p-3">
-                        <Icone nom="dossier" className="mx-auto mb-1 size-8 fill-vif" />
+                        <Icone nom="dossier" className="mx-auto mb-1 size-8 fill-vif text-vif-fonce" />
                         {nom}
                     </div>
                 ))}
@@ -69,12 +82,12 @@ const moments = [
     },
     {
         heure: '18 h',
-        titre: 'À la maison, Awa et sa mère voient la note',
-        texte: 'Une erreur ? Sa mère écrit au professeur depuis la note.',
+        titre: 'Les familles suivent, votre accueil respire',
+        texte: 'Notes, absences et reçus arrivent chez les parents. Ils appellent moins, ils se déplacent moins.',
         apercu: (
             <>
-                <Ligne nom="Awa" detail="Présente, une note reçue" fin={<b className="text-xl">16,25</b>} />
-                <p className="rounded-xl bg-bleu-pale p-3 text-bleu">Réclamation envoyée à M. Kouassi</p>
+                <Ligne nom="Reçu" detail="75 000 F payés par Wave" fin={<b className="text-vert">Envoyé</b>} />
+                <Ligne nom="Note" detail="Question au professeur de SVT" fin={<b className="text-vert">Répondu</b>} />
             </>
         ),
     },
@@ -164,22 +177,22 @@ export function Journee({ nom, entree }: { nom: string; entree: (voir: ReactNode
     }, [nom]);
 
     return (
-        <section ref={cadre} className="relative bg-[#fff1cf]">
+        <section ref={cadre} id="visite" className="relative bg-[#ffcb47]">
             <div className="sticky top-0 h-svh overflow-hidden">
                 {lecture && <p className="absolute bottom-4 right-4 z-20 rounded-xl bg-white px-4 py-2 font-semibold max-md:hidden">Touchez la page pour arrêter</p>}
                 <canvas ref={toile} aria-hidden className={`block size-full transition-opacity duration-700 ${prete ? '' : 'opacity-0'}`} />
             </div>
-            <div className="relative z-10 mx-auto -mt-[100svh] max-w-7xl px-4 md:px-8">
+            <div className="relative z-10 mx-auto -mt-[100svh] max-w-[88rem] px-4 md:px-8">
                 <div className="flex h-svh items-start pt-28 md:items-center md:pt-0">{entree(
-                    <Bouton style="principal" onClick={voir} className="min-h-13 px-6 text-lg">
-                        <Play className="size-5 fill-current" aria-hidden /> Voir l’histoire
+                    <Bouton style="simple" onClick={voir} className="min-h-13 px-6 text-lg">
+                        <Play className="size-5 fill-current" aria-hidden /> Visiter l’école
                     </Bouton>,
                 )}</div>
                 {moments.map((m) => (
                     <div key={m.heure} className="flex h-svh items-end pb-5 md:items-center md:pb-0">
-                        <article className="w-full max-w-[27rem] rounded-3xl bg-white p-5 shadow-[0_18px_50px_rgb(32_33_39/0.14)] md:p-7">
+                        <article className="w-full max-w-[27rem] rounded-3xl bg-white p-5 shadow-[0_24px_60px_rgb(60_42_8/0.22)] md:p-7">
                             <p className="inline-block rounded-lg bg-vif px-2.5 py-0.5 font-bold">{m.heure}</p>
-                            <h2 className="mt-3 text-[1.6rem] font-semibold leading-tight md:text-[1.8rem]">{m.titre}</h2>
+                            <h2 className="mt-3 text-[1.6rem] font-extrabold leading-tight tracking-[-0.025em] md:text-[1.9rem]">{m.titre}</h2>
                             <p className="mb-4 mt-2 text-gris">{m.texte}</p>
                             {m.apercu}
                         </article>
