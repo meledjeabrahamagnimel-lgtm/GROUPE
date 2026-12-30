@@ -41,6 +41,21 @@ class SocleTest extends TestCase
         }
     }
 
+    #[DataProvider('metiers')]
+    public function test_chaque_metier_a_un_tableau_de_bord_complet(Metier $metier): void
+    {
+        $this->get("/essai/{$metier->value}")->assertInertia(
+            fn (AssertableInertia $page) => $page->has('tableau.chiffres', 4)->has('tableau.taches.lignes')->has('tableau.tableau.lignes')
+        );
+    }
+
+    public function test_les_exemples_n_existent_pas_en_production(): void
+    {
+        $this->app['env'] = 'production';
+
+        $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->where('essai', false));
+    }
+
     public function test_un_metier_n_ouvre_pas_la_page_d_un_autre(): void
     {
         $this->get('/essai/parent/paie')->assertNotFound();

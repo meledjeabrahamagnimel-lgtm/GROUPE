@@ -5,7 +5,7 @@ use App\Socle\Metier;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', fn () => Inertia::render('Accueil', ['essai' => app()->isLocal()]))->name('accueil');
+Route::get('/', fn () => Inertia::render('Accueil', ['essai' => ! app()->isProduction()]))->name('accueil');
 
 // Pages d'essai du style : elles n'existent pas en production.
 if (! app()->isProduction()) {
@@ -21,6 +21,7 @@ if (! app()->isProduction()) {
             'menu' => array_map(fn (array $e) => [...$e, 'adresse' => route('essai.espace', [$metier, $e['cle']], false)], $menu),
             'page' => $entree['cle'],
             'titre' => $entree['titre'],
+            'tableau' => $page === 'accueil' ? (require database_path('exemples/tableaux-de-bord.php'))[$metier->value] : null,
         ]);
     })->name('essai.espace');
 }
