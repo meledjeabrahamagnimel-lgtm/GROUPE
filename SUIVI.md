@@ -8,17 +8,22 @@ erreurs claires, contrôles GitHub. Il n'y a pas encore de données d'école.
 
 ## Décisions récentes
 - Disposition inspirée de Selflow et Flow Compta : menu à gauche, barre en haut, chiffres, graphiques, listes.
-- Page d'accueil par sections, avec de vraies photos (`docs/PHOTOS.md`). La version 3D est gardée à `/essai/accueil-3d`.
-- Menu bleu nuit par défaut. Vert tableau et clair sont à l'essai, en haut des espaces : l'utilisateur doit choisir.
-- Le style définitif reste à trouver. Couleurs au même endroit : `resources/css/app.css`.
-- Retour au premier style A : blanc, jaune franc, noir. Les versions pâles et « classeur » sont écartées.
-- On garde ce style pour avancer. Le jaune et le noir seront adoucis plus tard, au même endroit : `resources/css/app.css`.
+- Version jaune or sur `lot/01c-accueil-et-menu` : **rien n'est fusionné tant que le propriétaire ne l'a pas validée**.
+- Page d'accueil pour les établissements, avec l'école 3D en haut. Photos : `docs/PHOTOS.md`.
+- Menu ardoise par défaut. Jaune or et vert tableau sont à l'essai, en haut des espaces : l'utilisateur doit choisir.
+- Couleurs au même endroit : `resources/css/app.css`.
 - Fusion faite avec Git après des contrôles verts, sans formulaire.
 - Le nom sera choisi plus tard. GROUPE sert de nom provisoire.
 - Le quotidien de l'élève et les dossiers de fichiers passent en premier.
 - Des sessions en ligne peuvent aider si le travail reste bien fait.
 
+## Reprendre dans le cloud ou sur mobile
+- Ouvrir une session sur ce dépôt, branche `lot/01c-accueil-et-menu`, et demander de lire `SUIVI.md`.
+- Après validation du style : fusionner dans `main`, dans l'ordre, lots 01, 01b, 01c, puis créer `lot/02-ecoles-connexion`.
+- Le site local et la base Laragon restent sur l'ordinateur. Une session en ligne lance ses propres tests avec MySQL.
+
 ## Ce qui attend le propriétaire
+- Dire si la version jaune or est validée, et quel menu garder.
 - Tâche 0.5 d'octobre, toujours ouverte. Détails donnés de vive voix.
 - Rendre ce dépôt privé sur GitHub : il est public au 30/12/2026.
 - Avant la vente : le nom et le nom de domaine.

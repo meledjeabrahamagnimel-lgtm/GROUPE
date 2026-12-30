@@ -26,9 +26,10 @@ d'attente est dans MySQL (pas de Redis en local), la charte « Ivoire & Encre »
 
 ## Style retenu
 Le style A des maquettes est remplacé. Références : Selflow, Compta Flow et Suite Flow.
-- Bleu nuit, blanc et un peu de jaune. Inter pour le texte, Manrope pour les titres, jamais en très gras.
-- Menu foncé, cartes blanches avec une ombre légère, première carte bleue, courbes douces. Le jaune marque seulement l'essentiel.
-- Les téléphones sont interdits à l'école : l'élève voit ses notes à la maison.
+- Jaune or, ardoise chaude et blanc. Le bleu nuit est abandonné. Inter pour le texte, Manrope pour les titres.
+- Menu ardoise à groupes et sous-menus avec pastilles, bannière dorée, une couleur par carte, courbes douces, texte dense.
+- La page d'accueil parle aux établissements (direction), pas d'abord aux familles. L'école 3D en est le cœur.
+- Les téléphones sont interdits à l'école. Au collège et au lycée, ce sont les parents qui consultent. L'étudiant du supérieur consulte lui-même.
 - Textes courts et concrets, sans formule publicitaire ni explication inutile.
 - Utilisable au téléphone, à la tablette et à l'ordinateur sans débordement.
 
