@@ -13,7 +13,8 @@ Il n'y a pas encore de code métier.
 - Des sessions en ligne peuvent aider si le travail reste bien fait.
 
 ## Ce qui attend le propriétaire
-- Repris d'octobre (0.5) : dépôt GESTION-DE-SITES à rendre privé, mots de passe de ses comptes de démonstration à changer.
+- Tâche 0.5 d'octobre, toujours ouverte. Détails donnés de vive voix.
+- Rendre ce dépôt privé sur GitHub : il est public au 30/12/2026.
 - Avant la vente : le nom et le nom de domaine.
 
 ## Ouvrir le projet
