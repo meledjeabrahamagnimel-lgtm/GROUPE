@@ -44,15 +44,11 @@ const moments = [
     },
     {
         heure: '10 h 15',
-        titre: 'Awa voit sa note à la récréation',
-        texte: 'Elle ouvre l’application et retrouve ses notes, ses cours et ses devoirs.',
+        titre: 'Les téléphones restent rangés',
+        texte: 'À la récréation, Awa discute avec une amie. Sa note l’attend à la maison.',
         apercu: (
             <>
-                <Ligne nom="SVT" detail="Interrogation" fin={<b className="text-xl">16,25</b>} />
-                <div className="flex items-center justify-between border-t border-trait pt-3">
-                    <span>Sa moyenne passe à</span>
-                    <b className="text-3xl tracking-[-0.04em]">13,59</b>
-                </div>
+                <Ligne nom="SVT" detail="Note publiée à 10 h" fin={<span className="font-medium text-vert">En ligne</span>} />
             </>
         ),
     },
@@ -73,15 +69,12 @@ const moments = [
     },
     {
         heure: '18 h',
-        titre: 'Sa mère suit tout de la maison',
-        texte: 'Notes, présence et scolarité, sur son téléphone.',
+        titre: 'À la maison, Awa et sa mère voient la note',
+        texte: 'Une erreur ? Sa mère écrit au professeur depuis la note.',
         apercu: (
             <>
                 <Ligne nom="Awa" detail="Présente, une note reçue" fin={<b className="text-xl">16,25</b>} />
-                <div className="flex items-center justify-between border-t border-trait pt-3">
-                    <span>Scolarité payée par Wave</span>
-                    <b className="text-xl">75 000 F</b>
-                </div>
+                <p className="rounded-xl bg-bleu-pale p-3 text-bleu">Réclamation envoyée à M. Kouassi</p>
             </>
         ),
     },
@@ -149,7 +142,7 @@ export function Journee({ nom, entree }: { nom: string; entree: (voir: ReactNode
 
         // Le texte s'affiche d'abord. La 3D arrive ensuite, sans bloquer la page.
         if (peut3D()) {
-            Promise.all([import('./ecole3d'), document.fonts.load('800 84px Jakarta')])
+            Promise.all([import('./ecole3d'), document.fonts.load('800 84px Manrope')])
                 .then(([{ creerEcole }]) => {
                     if (fini) return;
                     ecole = creerEcole(toile.current!, nom, matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -178,7 +171,7 @@ export function Journee({ nom, entree }: { nom: string; entree: (voir: ReactNode
             </div>
             <div className="relative z-10 mx-auto -mt-[100svh] max-w-7xl px-4 md:px-8">
                 <div className="flex h-svh items-start pt-28 md:items-center md:pt-0">{entree(
-                    <Bouton style="fort" onClick={voir} className="min-h-13 px-6 text-lg">
+                    <Bouton style="principal" onClick={voir} className="min-h-13 px-6 text-lg">
                         <Play className="size-5 fill-current" aria-hidden /> Voir l’histoire
                     </Bouton>,
                 )}</div>
@@ -186,7 +179,7 @@ export function Journee({ nom, entree }: { nom: string; entree: (voir: ReactNode
                     <div key={m.heure} className="flex h-svh items-end pb-5 md:items-center md:pb-0">
                         <article className="w-full max-w-[27rem] rounded-3xl bg-white p-5 shadow-[0_18px_50px_rgb(32_33_39/0.14)] md:p-7">
                             <p className="inline-block rounded-lg bg-vif px-2.5 py-0.5 font-bold">{m.heure}</p>
-                            <h2 className="mt-3 text-[1.6rem] font-extrabold leading-tight md:text-[2rem]">{m.titre}</h2>
+                            <h2 className="mt-3 text-[1.6rem] font-semibold leading-tight md:text-[1.8rem]">{m.titre}</h2>
                             <p className="mb-4 mt-2 text-gris">{m.texte}</p>
                             {m.apercu}
                         </article>

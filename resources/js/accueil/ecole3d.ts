@@ -149,7 +149,7 @@ function enseigne(texte: string) {
     c.fillStyle = '#ffd600';
     c.fillRect(0, 0, 768, 128);
     c.fillStyle = '#202127';
-    c.font = '800 84px Jakarta, sans-serif';
+    c.font = '800 84px Manrope, sans-serif';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillText(texte, 384, 68, 720);
@@ -175,10 +175,10 @@ function bulle(haut: string, bas: string) {
     c.fill();
     c.textAlign = 'center';
     c.fillStyle = '#5d606b';
-    c.font = '600 44px Jakarta, sans-serif';
+    c.font = '600 44px Manrope, sans-serif';
     c.fillText(haut, 256, 64, 460);
     c.fillStyle = '#202127';
-    c.font = '800 84px Jakarta, sans-serif';
+    c.font = '800 84px Manrope, sans-serif';
     c.fillText(bas, 256, 148, 460);
     const texture = new CanvasTexture(toile);
     texture.colorSpace = SRGBColorSpace;
@@ -229,7 +229,6 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
     const { mailles, vitres } = decor();
     const gens = creerPersonnages();
     const bulles = [
-        { image: bulle('SVT', '16,25 / 20'), place: [3.78, 1.86, 4.9], scene: 3 },
         { image: bulle('Note d’Awa', '16,25 / 20'), place: [39.6, 2.25, -0.35], scene: 5 },
     ];
     // Les notes partent du professeur vers chaque élève.

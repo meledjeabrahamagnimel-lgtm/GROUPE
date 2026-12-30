@@ -20,7 +20,7 @@ function troupe(): Personne[] {
     gens.push({ x: -7.7, z: -2.2, y: 0.16, pose: 'tableau', regard: -0.35, haut: '#f6b91a', bas: '#2b2f3f', peau: peaux[0], taille: 1.3 });
 
     // Awa découvre sa note dans la cour, avec une amie
-    gens.push({ x: 3.75, z: 4.72, y: 0.09, pose: 'assis-telephone', regard: 0.25, haut: '#ffffff', bas: '#2f69c7', peau: peaux[2], fille: true, taille: 1.05 });
+    gens.push({ x: 3.75, z: 4.72, y: 0.09, pose: 'assis', regard: 0.25, haut: '#ffffff', bas: '#2f69c7', peau: peaux[2], fille: true, taille: 1.05 });
     gens.push({ x: 4.45, z: 4.72, y: 0.09, pose: 'assis', regard: -0.35, haut: '#ffffff', bas: '#2f69c7', peau: peaux[1], fille: true, taille: 1.05 });
 
     // Le secrétariat reçoit un parent
