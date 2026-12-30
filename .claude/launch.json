@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "php", "runtimeArgs": ["artisan", "serve", "--host=127.0.0.1", "--port=8007"], "port": 8007, "url": "http://127.0.0.1:8007" }
+  ]
+}
