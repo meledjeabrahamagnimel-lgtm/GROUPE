@@ -1,7 +1,26 @@
 <?php
 
+use App\Socle\Menu;
+use App\Socle\Metier;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn () => Inertia::render('Accueil', ['essai' => app()->isLocal()]))->name('accueil');
+
+// Pages d'essai du style : elles n'existent pas en production.
+if (! app()->isProduction()) {
+    Route::get('/essai', fn () => Inertia::render('essai/Elements'))->name('essai');
+
+    Route::get('/essai/{metier}/{page?}', function (Metier $metier, string $page = 'accueil') {
+        $menu = Menu::pour($metier);
+        $entree = collect($menu)->firstWhere('cle', $page) ?? abort(404);
+
+        return Inertia::render('essai/Espace', [
+            'metier' => ['cle' => $metier->value, 'libelle' => $metier->libelle()],
+            'metiers' => array_map(fn (Metier $m) => ['cle' => $m->value, 'libelle' => $m->libelle()], Metier::cases()),
+            'menu' => array_map(fn (array $e) => [...$e, 'adresse' => route('essai.espace', [$metier, $e['cle']], false)], $menu),
+            'page' => $entree['cle'],
+            'titre' => $entree['titre'],
+        ]);
+    })->name('essai.espace');
+}
