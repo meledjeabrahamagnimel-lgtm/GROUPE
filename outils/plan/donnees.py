@@ -218,4 +218,4 @@ SECU=[(a,b.replace("Filtre automatique + barrière PostgreSQL + vérification du
 PERF=[(a,b.replace("300 ms sur 100 000 lignes","300 ms sur la grande école d'exemple"),c,15 if "mobile" in a else MAP[l]) for a,b,c,l in O.PERF]+[("Ouverture d'un écran déjà vu","immédiate, même sans réseau","Données gardées sur le téléphone",14),("Appels par écran mobile","1, rarement 2","Une réponse préparée par écran",14)]
 MSG=[(a,b.replace(", RH","")) for a,b in O.MSG if a!="RH"]
 
-FAITS = {"0.1","0.2","0.3","0.4","0.5"}
+FAITS = {"0.1","0.2","0.3","0.4","0.5","1.1","1.2","1.3","1.4","1.5","1.6","1.7"}

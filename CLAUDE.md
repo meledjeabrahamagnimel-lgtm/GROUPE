@@ -33,7 +33,8 @@ Maquettes : `docs/maquettes/OUVRIR-ICI.html`. Premier style A.
 
 ## Travail
 - Un lot = une branche `lot/NN-sujet`. Un commit précis par tâche, poussé aussitôt.
-- Jamais de poussée directe sur `main`. PR, contrôles verts, puis fusion.
+- Jamais de travail direct sur `main`. Contrôles GitHub verts sur la branche, puis
+  `git merge --no-ff` dans `main` et envoi. Pas de formulaire à faire remplir au propriétaire.
 - Agents en parallèle seulement sur des parties séparées. Une seule suite de tests complète
   ou une seule construction Android à la fois : le PC a 6 Go de mémoire.
 - En fin de lot : nettoyer, tester, mettre à jour le plan et `SUIVI.md`, puis `/fin-de-lot`.

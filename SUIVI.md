@@ -1,13 +1,15 @@
 # Suivi
 
 ## Où l'on en est, 30 décembre 2026
-Le lot 0 est fait : ancien départ archivé, Laravel 13 neuf, MySQL de Laragon, style choisi, plan rangé.
-Il n'y a pas encore de code métier.
+Lots 0 et 1 faits : projet Laravel neuf, MySQL, éléments d'interface, menu par métier, base de l'API,
+erreurs claires, contrôles GitHub. Il n'y a pas encore de données d'école.
 
-**Prochain lot : 1, socle et style**, sur la branche `lot/01-socle-style`.
+**Prochain lot : 2, écoles, connexion et rôles**, sur la branche `lot/02-ecoles-connexion`.
 
 ## Décisions récentes
 - Retour au premier style A : blanc, jaune franc, noir. Les versions pâles et « classeur » sont écartées.
+- On garde ce style pour avancer. Le jaune et le noir seront adoucis plus tard, au même endroit : `resources/css/app.css`.
+- Fusion faite avec Git après des contrôles verts, sans formulaire.
 - Le nom sera choisi plus tard. GROUPE sert de nom provisoire.
 - Le quotidien de l'élève et les dossiers de fichiers passent en premier.
 - Des sessions en ligne peuvent aider si le travail reste bien fait.
@@ -19,6 +21,8 @@ Il n'y a pas encore de code métier.
 
 ## Ouvrir le projet
 - Démarrer Laragon, puis ouvrir http://groupe.test
+- Style : http://groupe.test/essai, menus : http://groupe.test/essai/secretariat
+- Après un changement de page : `npm run build` (ou `npm run dev` pendant le travail)
 - Bases : `groupe` (travail) et `groupe_test` (tests)
 - Tests : `php artisan test`
 - Plan : `python outils/plan/construire.py PLAN-GROUPE.xlsx`
