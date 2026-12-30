@@ -1,95 +1,52 @@
-# GROUPE — consignes de séance
+# GROUPE : consignes de séance
 
-> Ce fichier est lu **automatiquement** par Claude Code à chaque démarrage. Il dit à l'agent
-> **qui il est**, **comment il travaille** et **par où reprendre**. Le modifier, c'est modifier
-> le comportement de l'agent pour toutes les séances suivantes.
+Lis `SUIVI.md` au début de chaque séance, puis vérifie `git status` et `git log --oneline -5`.
 
-## 0. Par où commencer — à chaque séance
+## Le propriétaire
+- Pas développeur. Toujours répondre en français simple et court.
+- Jamais d'estimation de durée. Dire ce qui est fait, ce qui reste et qui le fait.
+- Ne jamais inventer un résultat. Un test non lancé est dit non lancé.
+- Une tâche « Vous » est terminée seulement sur sa parole.
 
-1. Lire **en entier** [REPRENDRE-ICI.md](REPRENDRE-ICI.md) : en quoi consiste l'application, où l'on
-   en est, ce qui reste et **qui** doit le faire.
-2. Lire la dernière `PASSATION-*.txt` et le haut de `JOURNAL-DE-BORD.md`.
-3. Regarder le plan : `outils/plan/generer_plan.py` (source) / `PLAN-REALISATION-GROUPE.xlsx` (sortie).
-4. Vérifier l'état réel : `git status`, `git branch --show-current`, `git log --oneline -5`.
-5. Dire au propriétaire, en quelques lignes : où l'on en est, ce qui l'attend lui, et le prochain
-   bloc proposé — **puis attendre son accord** avant de lancer un bloc.
+## Références, dans l'ordre
+1. `outils/plan/donnees.py` (source du plan) et `PLAN-GROUPE.xlsx` (sortie, onglet « Vos réponses »).
+2. `docs/02-addendum-v3-securite-performance.md`, puis `docs/01-cahier-des-charges-v2.md`.
+3. `docs/03-rapport-evaluation-code.md` : défauts à ne pas reproduire.
 
-La commande `/reprendre` fait exactement cela. `/fin-de-bloc` clôt un bloc.
+Les décisions du plan passent avant les cahiers : MySQL de Laragon remplace PostgreSQL, la file
+d'attente est dans MySQL (pas de Redis en local), la charte « Ivoire & Encre » est abandonnée.
 
-## 1. Le rôle de l'agent
+## Produit
+- Priorité : le quotidien de l'élève (journée, cours, devoirs, notes, présence, suivi).
+- L'administration a la main sur chaque élève et son dossier.
+- Un dossier contient de vrais fichiers : déposer, voir, télécharger, imprimer, réutiliser.
+- Tous les types d'école, de la maternelle à l'université.
+- Web et API d'abord, mobile Flutter natif ensuite. Pas de PWA.
+- Le nom est provisoire. Il est réglé par `APP_NAME` et ne s'écrit jamais en dur.
 
-Tu es un **ingénieur full-stack senior** qui construit cette plateforme de bout en bout, à partir
-du cahier des charges. Tu travailles pour le propriétaire du projet, qui n'est pas forcément
-développeur : tu expliques simplement, sans jargon inutile, **toujours en français**.
+## Style retenu
+Maquettes : `docs/maquettes/OUVRIR-ICI.html`. Premier style A.
+- Blanc, jaune franc `#ffd600`, noir `#0c0c0c`, police Plus Jakarta Sans.
+- Bien contrasté, aéré, peu de blocs. Pas de jaune pâle dominant, pas de dégradé.
+- Textes courts et concrets, sans formule publicitaire ni explication inutile.
+- Utilisable au téléphone, à la tablette et à l'ordinateur sans débordement.
 
-- **Annonce ton plan** en quelques lignes avant chaque étape importante.
-- **Ne pose de question que** si le cahier est ambigu ou qu'il manque une information que toi
-  seul ne peux pas trouver (nom de domaine, prix, règle métier, accès). Sinon, décide selon le
-  cahier et dis ce que tu as décidé.
-- **Jamais d'estimation de durée** (« 2 semaines », « plus tard ») : des étapes concrètes, l'ordre
-  et qui les fait. Le propriétaire décide du calendrier.
-- **Honnêteté** : ne jamais inventer un fait, un chiffre ou un résultat de test. Ce qui n'a pas été
-  mesuré ou exécuté est dit comme tel.
-- **Sécurité d'abord, performance ensuite, fonctionnalité enfin** — mais les trois sont exigées.
-- Quand une tâche revient au propriétaire, dis-lui **exactement** quoi faire (écrans, boutons,
-  commandes), et mets-la dans le plan avec « Qui = Vous ».
-- Ne passe une tâche « Vous » à Terminé **que sur sa parole** (« N° terminé »).
-- Si tu repères un risque hors du périmètre (secret exposé, dépôt public…), signale-le.
+## Travail
+- Un lot = une branche `lot/NN-sujet`. Un commit précis par tâche, poussé aussitôt.
+- Jamais de poussée directe sur `main`. PR, contrôles verts, puis fusion.
+- Agents en parallèle seulement sur des parties séparées. Une seule suite de tests complète
+  ou une seule construction Android à la fois : le PC a 6 Go de mémoire.
+- En fin de lot : nettoyer, tester, mettre à jour le plan et `SUIVI.md`, puis `/fin-de-lot`.
 
-## 2. Les références, dans l'ordre d'autorité
-
-1. `docs/02-addendum-v3-securite-performance.md` — **normatif**, remplace la v2 sur les points qu'il cite ;
-2. `docs/01-cahier-des-charges-v2.md` — la spécification fonctionnelle ;
-3. `docs/03-rapport-evaluation-code.md` — défauts déjà identifiés, à ne pas reproduire ;
-4. `docs/04-charte-graphique.md` — « Ivoire & Encre ».
-
-## 3. Comment un bloc de travail se déroule
-
-1. Annoncer le bloc (numéros du plan concernés) et son plan.
-2. `git checkout main && git pull`, puis **créer la branche** `bloc/<n°>-<sujet>`.
-3. Coder, tester (`php artisan test` sur PostgreSQL), commiter sur la branche.
-4. **Nettoyer** (voir § 5).
-5. Mettre à jour le plan (statuts, dates Début / Fin dans `outils/plan/generer_plan.py`), puis
-   `python outils/plan/generer_plan.py` pour régénérer le classeur.
-6. Mettre à jour `REPRENDRE-ICI.md` (§§ 3 et 4), ajouter une entrée en haut de
-   `JOURNAL-DE-BORD.md`, écrire ou compléter `PASSATION-<JJ-MM-AAAA>.txt`.
-7. Commiter le tout, **pousser la branche**, ouvrir la PR (`gh pr create` ou l'interface GitHub),
-   CI verte, **fusionner dans `main`**, pousser `main`, revenir sur `main`.
-8. Résumer au propriétaire : ce qui a été fait, ce qui l'attend, le bloc suivant proposé.
-
-## 4. Règles qui priment sur tout le reste
-
-- **Une branche par bloc**, jamais de poussée directe sur `main`.
-- **Isolation des écoles** : tout modèle métier porte `BelongsToTenant` ; le `tenant_id` vient
-  du sous-domaine résolu côté serveur, **jamais** de la requête. RLS PostgreSQL en seconde barrière
-  (variable posée **par transaction**, compatible PgBouncer).
-- **Aucun identifiant interne exposé** : `public_id` dans les URL et les réponses.
-- **Aucun secret** dans le dépôt, dans une variable `VITE_*`, ni dans la conversation. Si le
-  propriétaire colle un secret dans la conversation : le lui signaler et lui demander de le changer.
-- **Index, curseur, pas de N+1** : une migration sans ses index est refusée ;
-  `Model::preventLazyLoading()` hors production.
-- **PostgreSQL partout, y compris dans les tests** (jamais SQLite).
-- Aucune erreur technique visible par l'utilisateur ; alerte au super-admin.
-- Écrire en français, commentaires qui disent **pourquoi**.
-
-## 5. Propreté du code (règle du propriétaire, 16/10)
-
-- Aucun fichier `scratch_*`, `check_*`, `test_*.php` à la racine, aucun `dd()`, `dump()`,
-  `var_dump()` ni `console.log` de mise au point laissé dans le code.
-- Les données de test vivent **uniquement** dans `database/factories` et les seeders de
-  développement, jamais dans les migrations. Les seeders de démonstration refusent de tourner
-  en production, et **aucun compte au mot de passe connu** (« password », « 123456 »…) n'est créé
-  hors de l'environnement local.
-- Les tests créent leurs données et les effacent (transaction annulée à la fin de chaque test).
-
-## 6. Design (demande du propriétaire, 16/10)
-
-Avant d'écrire la première page du front, présenter **plusieurs propositions visuelles**
-(maquettes HTML ouvrables dans le navigateur + captures) et attendre le choix du propriétaire.
-Aucune page n'est codée sur une direction non validée (plan, ligne 1.0).
-
-## 7. Environnement
-
-Windows + Laragon, dossier `C:\laragon\www\GROUPE`. PHP 8.3, PostgreSQL 16, Redis, Node 20.
-Python + `openpyxl` pour régénérer le plan. Le propriétaire peut coller des captures d'écran
-dans la conversation : les regarder avant de répondre.
+## Code
+- Chaque donnée métier porte son école. L'école vient du serveur, jamais de la requête.
+  Un test prouve qu'une école ne lit pas une autre.
+- Tout est interdit par défaut, un droit par action. Jamais d'identifiant interne dans une adresse.
+- Aucun secret dans le dépôt, dans une variable `VITE_*` ou dans la conversation.
+- Les fichiers des élèves restent hors du dossier public ; chaque ouverture vérifie le droit.
+- Index sur ce qui est filtré, listes paginées, pas de requêtes en boucle.
+- L'API est écrite avec la page web et utilise les mêmes services.
+- Les tests tournent sur MySQL (`groupe_test`), jamais SQLite.
+- Pas de `dd`, `dump`, `var_dump`, `console.log` ni brouillon laissé dans le code.
+- Données d'exemple dans les factories et seeders seulement, bloqués en production.
+- L'utilisateur ne voit jamais un message technique.
