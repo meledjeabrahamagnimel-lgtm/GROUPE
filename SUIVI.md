@@ -8,7 +8,8 @@ erreurs claires, contrôles GitHub. Il n'y a pas encore de données d'école.
 
 ## Décisions récentes
 - Disposition inspirée de Selflow et Flow Compta : menu à gauche, barre en haut, chiffres, graphiques, listes.
-- Page d'accueil : l'histoire d'Awa dans une école en 3D (`resources/js/accueil`). Les logos sont un détail, inventés et cachés en production.
+- Page d'accueil par sections, avec de vraies photos (`docs/PHOTOS.md`). La version 3D est gardée à `/essai/accueil-3d`.
+- Menu bleu nuit par défaut. Vert tableau et clair sont à l'essai, en haut des espaces : l'utilisateur doit choisir.
 - Le style définitif reste à trouver. Couleurs au même endroit : `resources/css/app.css`.
 - Retour au premier style A : blanc, jaune franc, noir. Les versions pâles et « classeur » sont écartées.
 - On garde ce style pour avancer. Le jaune et le noir seront adoucis plus tard, au même endroit : `resources/css/app.css`.

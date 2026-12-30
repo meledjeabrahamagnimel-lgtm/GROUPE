@@ -25,9 +25,10 @@ d'attente est dans MySQL (pas de Redis en local), la charte « Ivoire & Encre »
 - Le nom est provisoire. Il est réglé par `APP_NAME` et ne s'écrit jamais en dur.
 
 ## Style retenu
-Maquettes : `docs/maquettes/OUVRIR-ICI.html`. Premier style A.
-- Blanc, jaune franc `#ffd600`, noir `#0c0c0c`, police Plus Jakarta Sans.
-- Bien contrasté, aéré, peu de blocs. Pas de jaune pâle dominant, pas de dégradé.
+Le style A des maquettes est remplacé. Références : Selflow, Compta Flow et Suite Flow.
+- Bleu nuit, blanc et un peu de jaune. Inter pour le texte, Manrope pour les titres, jamais en très gras.
+- Menu foncé, cartes blanches avec une ombre légère, première carte bleue, courbes douces. Le jaune marque seulement l'essentiel.
+- Les téléphones sont interdits à l'école : l'élève voit ses notes à la maison.
 - Textes courts et concrets, sans formule publicitaire ni explication inutile.
 - Utilisable au téléphone, à la tablette et à l'ordinateur sans débordement.
 
