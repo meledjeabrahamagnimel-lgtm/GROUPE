@@ -36,7 +36,7 @@ export default function Elements() {
                     <div className="flex flex-wrap gap-2.5">
                         <Bouton style="principal">Inscrire un élève</Bouton>
                         <Bouton>Imprimer</Bouton>
-                        <Bouton style="fort">Faire un certificat</Bouton>
+                        <Bouton style="vif">Faire un certificat</Bouton>
                         <Bouton style="danger">Supprimer</Bouton>
                         <Bouton style="principal" attente>
                             Envoi

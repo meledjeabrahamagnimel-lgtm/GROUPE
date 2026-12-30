@@ -13,14 +13,14 @@ export function Avatar({ nom, photo, grand = false }: { nom: string; photo?: str
     return photo ? (
         <img src={photo} alt="" className={`${taille} shrink-0 rounded-full object-cover`} loading="lazy" />
     ) : (
-        <span aria-hidden className={`${taille} grid shrink-0 place-items-center rounded-full bg-vif font-bold`}>
+        <span aria-hidden className={`${taille} grid shrink-0 place-items-center rounded-full bg-bleu-pale font-bold text-bleu`}>
             {initiales(nom)}
         </span>
     );
 }
 
-export function Etiquette({ style = 'neutre', children }: { style?: 'neutre' | 'attention' | 'danger'; children: ReactNode }) {
-    const styles = { neutre: 'bg-doux', attention: 'bg-vif', danger: 'bg-white text-danger ring-1 ring-inset ring-danger' };
+export function Etiquette({ style = 'neutre', children }: { style?: 'neutre' | 'attention' | 'danger' | 'bien'; children: ReactNode }) {
+    const styles = { neutre: 'bg-doux', attention: 'bg-vif-pale text-[#6b5500]', danger: 'bg-rose-pale text-danger', bien: 'bg-vert-pale text-vert' };
     return <span className={`inline-flex items-center rounded-lg px-2.5 py-0.5 text-[0.94rem] font-semibold ${styles[style]}`}>{children}</span>;
 }
 

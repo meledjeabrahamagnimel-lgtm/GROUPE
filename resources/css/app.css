@@ -1,39 +1,54 @@
 @import 'tailwindcss';
 @source '../js';
 
-@font-face { font-family: Jakarta; font-weight: 400; font-display: swap; src: url('../fonts/j400.woff2') format('woff2'); }
-@font-face { font-family: Jakarta; font-weight: 500; font-display: swap; src: url('../fonts/j500.woff2') format('woff2'); }
-@font-face { font-family: Jakarta; font-weight: 600; font-display: swap; src: url('../fonts/j600.woff2') format('woff2'); }
-@font-face { font-family: Jakarta; font-weight: 700; font-display: swap; src: url('../fonts/j700.woff2') format('woff2'); }
-@font-face { font-family: Jakarta; font-weight: 800; font-display: swap; src: url('../fonts/j800.woff2') format('woff2'); }
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url('../fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: Manrope; font-weight: 200 800; font-display: swap; src: url('../fonts/manrope.woff2') format('woff2'); }
 
 /* Toutes les couleurs sont ici. Changer le jaune ou le noir se fait sur ces lignes seulement. */
 @theme {
-    --font-sans: Jakarta, system-ui, 'Segoe UI', sans-serif;
+    --font-sans: Inter, system-ui, 'Segoe UI', sans-serif;
+    --font-titre: Manrope, Inter, system-ui, sans-serif;
     --color-vif: #ffd600;
     --color-vif-survol: #f2cb00;
     --color-vif-pale: #fff4c2;
     --color-vif-fonce: #e0b900;
-    --color-encre: #202127;
-    --color-encre-survol: #3a3b44;
-    --color-gris: #5d606b;
-    --color-trait: #e6e7eb;
-    --color-bord: #85857d;
-    --color-doux: #f3f4f6;
+    --color-encre: #16233f;
+    --color-encre-survol: #26385f;
+    --color-gris: #59647a;
+    --color-trait: #e3e8f0;
+    --color-bord: #7c869a;
+    --color-doux: #f1f4f9;
     --color-danger: #b3261e;
-    --color-fond: #f7f8fa;
+    --color-fond: #f4f6fb;
     --color-bleu: #2458b8;
+    --color-bleu-vif: #3b74e0;
+    --color-repere: #bcc8de;
     --color-bleu-pale: #e4edfd;
     --color-vert: #14713f;
     --color-vert-pale: #dff4e7;
     --color-rose-pale: #fde7e4;
+    --shadow-carte: 0 1px 2px rgb(22 35 63 / 0.06), 0 6px 20px rgb(22 35 63 / 0.05);
 }
+
+@theme inline {
+    --color-menu-texte: var(--menu-texte);
+    --color-menu-fort: var(--menu-fort);
+    --color-menu-actif: var(--menu-actif);
+    --color-menu-carte: var(--menu-carte);
+    --color-menu-trait: var(--menu-trait);
+}
+
+/* Les couleurs possibles du menu. */
+.menu { background: var(--menu-fond); --menu-fond: radial-gradient(34rem 20rem at 0 0, #2a4f9e 0, transparent 70%), linear-gradient(#152750, #0d1933); --menu-texte: #b9c5de; --menu-fort: #ffffff; --menu-actif: rgb(255 255 255 / 0.13); --menu-carte: rgb(255 255 255 / 0.07); --menu-trait: rgb(255 255 255 / 0.12); }
+.menu[data-menu='tableau'] { --menu-fond: radial-gradient(34rem 20rem at 0 0, #24705f 0, transparent 70%), linear-gradient(#134038, #0b2a25); --menu-texte: #b8d3cb; }
+.menu[data-menu='clair'] { --menu-fond: #e9eef8; --menu-texte: #4b5872; --menu-fort: #16233f; --menu-actif: #ffffff; --menu-carte: #ffffff; --menu-trait: #d5deee; }
 
 @layer base {
     html { -webkit-text-size-adjust: 100%; }
-    body { @apply bg-white font-sans text-encre antialiased; font-size: 16px; line-height: 1.45; }
-    h1 { @apply text-[1.75rem] font-extrabold leading-tight tracking-[-0.04em] md:text-[2.1rem]; }
-    h2 { @apply text-xl font-bold tracking-[-0.03em]; }
+    body { @apply bg-white font-sans text-encre antialiased; font-size: 15.5px; line-height: 1.5; }
+    h1 { @apply font-titre text-[1.4rem] font-semibold leading-tight tracking-[-0.02em] md:text-[1.55rem]; }
+    h2 { @apply font-titre text-[1.05rem] font-semibold tracking-[-0.01em]; }
+    b, strong { font-weight: 600; }
     button, a, select, label[for], input[type='checkbox'] { cursor: pointer; }
     button:disabled { cursor: not-allowed; }
     :focus-visible { outline: 3px solid var(--color-encre); outline-offset: 2px; }
@@ -42,6 +57,33 @@
 
 @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes monte {
+    from { transform: scaleY(0); }
+}
+
+/* Page d'accueil : les éléments se posent quand ils entrent à l'écran. */
+@keyframes arrive {
+    from { opacity: 0; transform: translateY(28px); }
+}
+@keyframes flotte {
+    50% { transform: translateY(-9px); }
+}
+@keyframes zoom {
+    from { transform: scale(1.12); }
+}
+@keyframes redresse {
+    from { opacity: 0.2; transform: rotateY(var(--angle, -16deg)) rotateX(9deg) translateY(50px) scale(0.94); }
+}
+@keyframes glisse {
+    from { transform: translateY(-9%); }
+    to { transform: translateY(9%); }
+}
+@supports (animation-timeline: view()) {
+    .arrive { animation: arrive linear backwards; animation-timeline: view(); animation-range: entry 5% entry 55%; }
+    .redresse { animation: redresse ease-out backwards; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    .glisse { animation: glisse linear both; animation-timeline: view(); }
 }
 
 @keyframes defile {
