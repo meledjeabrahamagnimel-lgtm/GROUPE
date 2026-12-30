@@ -7,6 +7,9 @@ erreurs claires, contrôles GitHub. Il n'y a pas encore de données d'école.
 **Prochain lot : 2, écoles, connexion et rôles**, sur la branche `lot/02-ecoles-connexion`.
 
 ## Décisions récentes
+- Disposition inspirée de Selflow et Flow Compta : menu à gauche, barre en haut, chiffres, graphiques, listes.
+- Page d'accueil : l'histoire d'Awa dans une école en 3D (`resources/js/accueil`). Les logos sont un détail, inventés et cachés en production.
+- Le style définitif reste à trouver. Couleurs au même endroit : `resources/css/app.css`.
 - Retour au premier style A : blanc, jaune franc, noir. Les versions pâles et « classeur » sont écartées.
 - On garde ce style pour avancer. Le jaune et le noir seront adoucis plus tard, au même endroit : `resources/css/app.css`.
 - Fusion faite avec Git après des contrôles verts, sans formulaire.
@@ -20,8 +23,8 @@ erreurs claires, contrôles GitHub. Il n'y a pas encore de données d'école.
 - Avant la vente : le nom et le nom de domaine.
 
 ## Ouvrir le projet
-- Démarrer Laragon, puis ouvrir http://groupe.test
-- Style : http://groupe.test/essai, menus : http://groupe.test/essai/secretariat
+- Démarrer Laragon, puis double-cliquer sur `OUVRIR-LE-SITE.bat` : http://127.0.0.1:8007
+- Style : http://127.0.0.1:8007/essai, menus : http://127.0.0.1:8007/essai/directeur
 - Après un changement de page : `npm run build` (ou `npm run dev` pendant le travail)
 - Bases : `groupe` (travail) et `groupe_test` (tests)
 - Tests : `php artisan test`
