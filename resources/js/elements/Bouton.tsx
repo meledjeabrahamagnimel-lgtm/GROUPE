@@ -1,17 +1,17 @@
 import { Link, type InertiaLinkProps } from '@inertiajs/react';
 import type { ButtonHTMLAttributes } from 'react';
 
-type Style = 'principal' | 'simple' | 'vif' | 'danger';
+type Style = 'principal' | 'simple' | 'fort' | 'danger';
 
 const styles: Record<Style, string> = {
-    principal: 'bg-encre text-white hover:bg-encre-survol',
+    principal: 'bg-vif text-encre hover:bg-vif-survol',
     simple: 'border border-trait bg-white hover:bg-doux',
-    vif: 'bg-vif text-encre hover:bg-vif-survol',
+    fort: 'bg-encre text-white hover:bg-encre-survol',
     danger: 'border border-danger bg-white text-danger hover:bg-danger hover:text-white',
 };
 
 const base =
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4.5 text-center font-medium transition-colors disabled:opacity-50';
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-center font-semibold md:min-h-10 transition-colors disabled:opacity-50';
 
 export function Bouton({
     style = 'simple',

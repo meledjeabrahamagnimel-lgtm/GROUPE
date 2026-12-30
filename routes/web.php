@@ -9,7 +9,6 @@ Route::get('/', fn () => Inertia::render('Accueil', ['essai' => ! app()->isProdu
 
 // Pages d'essai du style : elles n'existent pas en production.
 if (! app()->isProduction()) {
-    Route::get('/essai/accueil-3d', fn () => Inertia::render('essai/Accueil3D'))->name('essai.accueil-3d');
     Route::get('/essai', fn () => Inertia::render('essai/Elements'))->name('essai');
 
     Route::get('/essai/{metier}/{page?}', function (Metier $metier, string $page = 'accueil') {

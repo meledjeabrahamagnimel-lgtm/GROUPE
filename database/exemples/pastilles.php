@@ -2,11 +2,11 @@
 
 // Nombres d'exemple affichés à côté des entrées du menu.
 return [
-    'super-admin' => [],
-    'directeur' => ['notes' => 3, 'messages' => 5],
-    'secretariat' => ['appel' => 3, 'messages' => 11],
+    'super-admin' => ['demandes' => 2, 'alertes' => 1],
+    'directeur' => ['bulletins' => 3, 'reclamations' => 2, 'conges' => 1, 'messages' => 5],
+    'secretariat' => ['inscriptions' => 4, 'dossiers' => 7, 'appel' => 3, 'messages' => 11],
     'comptabilite' => ['relances' => 4],
-    'professeur' => ['notes' => 2, 'messages' => 2],
-    'eleve' => ['messages' => 1],
+    'professeur' => ['notes' => 2, 'reclamations' => 1, 'messages' => 2],
+    'etudiant' => ['notes' => 1, 'messages' => 1],
     'parent' => ['notes' => 1, 'messages' => 2],
 ];

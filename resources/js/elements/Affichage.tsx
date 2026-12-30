@@ -9,19 +9,19 @@ export const initiales = (nom: string) =>
         .join('');
 
 export function Avatar({ nom, photo, grand = false }: { nom: string; photo?: string; grand?: boolean }) {
-    const taille = grand ? 'size-18 text-2xl' : 'size-11';
+    const taille = grand ? 'size-18 text-2xl' : 'size-9 text-[0.8rem]';
     return photo ? (
         <img src={photo} alt="" className={`${taille} shrink-0 rounded-full object-cover`} loading="lazy" />
     ) : (
-        <span aria-hidden className={`${taille} grid shrink-0 place-items-center rounded-full bg-bleu-pale font-bold text-bleu`}>
+        <span aria-hidden className={`${taille} grid shrink-0 place-items-center rounded-full bg-vif-pale font-bold text-or-texte`}>
             {initiales(nom)}
         </span>
     );
 }
 
 export function Etiquette({ style = 'neutre', children }: { style?: 'neutre' | 'attention' | 'danger' | 'bien'; children: ReactNode }) {
-    const styles = { neutre: 'bg-doux', attention: 'bg-vif-pale text-[#6b5500]', danger: 'bg-rose-pale text-danger', bien: 'bg-vert-pale text-vert' };
-    return <span className={`inline-flex items-center rounded-lg px-2.5 py-0.5 text-[0.94rem] font-semibold ${styles[style]}`}>{children}</span>;
+    const styles = { neutre: 'bg-doux', attention: 'whitespace-nowrap bg-vif-pale text-or-texte', danger: 'bg-rose-pale text-danger', bien: 'bg-vert-pale text-vert' };
+    return <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-[0.78rem] font-semibold ${styles[style]}`}>{children}</span>;
 }
 
 export function EtatVide({ titre, texte, action }: { titre: string; texte?: string; action?: ReactNode }) {

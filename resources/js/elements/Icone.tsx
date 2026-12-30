@@ -1,4 +1,4 @@
-import { Banknote, CalendarDays, CheckCheck, FileText, Folder, House, MessageSquare, NotebookPen, PanelsTopLeft, School, Settings, Tag, TrendingUp, TriangleAlert, Users, type LucideIcon } from 'lucide-react';
+import { BriefcaseBusiness, Banknote, CalendarDays, CheckCheck, FileText, Folder, House, MessageSquare, NotebookPen, PanelsTopLeft, School, QrCode, Settings, Tag, Trophy, UserPlus, TrendingUp, TriangleAlert, Users, type LucideIcon } from 'lucide-react';
 
 const icones: Record<string, LucideIcon> = {
     accueil: House,
@@ -6,6 +6,10 @@ const icones: Record<string, LucideIcon> = {
     appel: CheckCheck,
     argent: Banknote,
     bilan: TrendingUp,
+    crayon: UserPlus,
+    equipe: BriefcaseBusiness,
+    pointage: QrCode,
+    trophee: Trophy,
     classe: PanelsTopLeft,
     document: FileText,
     dossier: Folder,

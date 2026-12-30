@@ -14,7 +14,7 @@ export function Tableau<T>({ nom, colonnes, lignes, cle, vide }: { nom: string; 
                 <thead>
                     <tr>
                         {colonnes.map((c) => (
-                            <th key={c.titre} scope="col" className={`bg-doux px-3 py-2.5 text-[0.94rem] font-semibold text-gris first:rounded-l-lg last:rounded-r-lg ${c.droite ? 'text-right' : 'text-left'}`}>
+                            <th key={c.titre} scope="col" className={`bg-doux px-3 py-2 text-[0.8rem] font-semibold text-gris first:rounded-l-lg last:rounded-r-lg ${c.droite ? 'text-right' : 'text-left'}`}>
                                 {c.titre}
                             </th>
                         ))}
@@ -24,7 +24,7 @@ export function Tableau<T>({ nom, colonnes, lignes, cle, vide }: { nom: string; 
                     {lignes.map((l) => (
                         <tr key={cle(l)} className="border-b border-trait last:border-0 hover:bg-doux/60">
                             {colonnes.map((c) => (
-                                <td key={c.titre} className={`px-3 py-3 ${c.droite ? 'text-right tabular-nums' : ''}`}>
+                                <td key={c.titre} className={`px-3 py-2.5 ${c.droite ? 'text-right tabular-nums' : ''}`}>
                                     {c.valeur(l)}
                                 </td>
                             ))}

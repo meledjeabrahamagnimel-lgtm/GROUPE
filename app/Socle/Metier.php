@@ -9,7 +9,7 @@ enum Metier: string
     case Secretariat = 'secretariat';
     case Comptabilite = 'comptabilite';
     case Professeur = 'professeur';
-    case Eleve = 'eleve';
+    case Etudiant = 'etudiant';
     case Parent = 'parent';
 
     public function libelle(): string
@@ -20,7 +20,7 @@ enum Metier: string
             self::Secretariat => 'Secrétariat',
             self::Comptabilite => 'Comptabilité',
             self::Professeur => 'Professeur',
-            self::Eleve => 'Élève',
+            self::Etudiant => 'Étudiant',
             self::Parent => 'Parent',
         };
     }
