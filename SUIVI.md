@@ -9,7 +9,10 @@ erreurs claires, contrôles GitHub. Il n'y a pas encore de données d'école.
 ## Décisions récentes
 - Disposition inspirée de Selflow et Flow Compta : menu à gauche, barre en haut, chiffres, graphiques, listes.
 - Version jaune or sur `lot/01c-accueil-et-menu` : **rien n'est fusionné tant que le propriétaire ne l'a pas validée**.
-- Page d'accueil pour les établissements, avec l'école 3D en haut. Photos : `docs/PHOTOS.md`.
+- Page d'accueil refaite le 31/12/2026, **à valider** : l'école 3D sert de menu (portail, classe, direction, secrétariat, caisse, maison). Photos : `docs/PHOTOS.md`.
+- Ordre de la page : visite, questions du directeur, relances, bulletins, dossiers et paie, écrans par métier, types d'école, départ avec Excel, offres, questions.
+- Les offres suivent D3 : Démo, Essentiel, Standard, Premium. Les limites (50, 200, 1 000, sans limite) sont une proposition.
+- Reste au lot 12 : demande de démo, inscription d'une école, prix lus depuis le super-admin.
 - Menu ardoise par défaut. Jaune or et vert tableau sont à l'essai, en haut des espaces : l'utilisateur doit choisir.
 - Couleurs au même endroit : `resources/css/app.css`.
 - Fusion faite avec Git après des contrôles verts, sans formulaire.
@@ -24,6 +27,7 @@ erreurs claires, contrôles GitHub. Il n'y a pas encore de données d'école.
 
 ## Ce qui attend le propriétaire
 - Dire si la version jaune or est validée, et quel menu garder.
+- Dire si la nouvelle page d'accueil est validée, et confirmer prix et limites des offres.
 - Tâche 0.5 d'octobre, toujours ouverte. Détails donnés de vive voix.
 - Rendre ce dépôt privé sur GitHub : il est public au 30/12/2026.
 - Avant la vente : le nom et le nom de domaine.

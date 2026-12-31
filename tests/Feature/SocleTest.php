@@ -58,9 +58,12 @@ class SocleTest extends TestCase
 
     public function test_les_photos_de_l_accueil_existent(): void
     {
-        foreach (['campus', 'classe', 'enseignante', 'equipe', 'etudiante', 'mains', 'parent'] as $photo) {
+        foreach (['campus', 'classe', 'enseignante', 'equipe', 'etudiante', 'mains'] as $photo) {
             $this->assertFileExists(public_path("images/photos/{$photo}.webp"));
             $this->assertFileExists(public_path("images/photos/{$photo}-petit.webp"));
+        }
+        foreach (['ecole', 'directeur', 'secretariat', 'comptabilite', 'professeur', 'parent', 'etudiant'] as $ecran) {
+            $this->assertFileExists(public_path("images/accueil/{$ecran}.webp"));
         }
     }
 

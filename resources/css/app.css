@@ -31,6 +31,12 @@
     --color-serie-1: #eda100;
     --color-serie-2: #12805c;
     --color-serie-3: #7a3fd1;
+    --color-ciel: #ffcb47;
+    --color-miel: #f6d9a8;
+    --color-or-sombre: #4d3500;
+    --color-menu-pale: #d8ccb4;
+    --shadow-repere: 0 6px 18px rgb(60 42 8 / 0.22);
+    --shadow-panneau: 0 24px 60px rgb(60 42 8 / 0.2);
     --shadow-carte: 0 1px 2px rgb(60 42 8 / 0.07), 0 5px 18px rgb(60 42 8 / 0.06);
 }
 
@@ -71,30 +77,15 @@
 @keyframes arrive {
     from { opacity: 0; transform: translateY(18px); }
 }
-@keyframes flotte {
-    50% { transform: translateY(-9px); }
-}
-@keyframes zoom {
-    from { transform: scale(1.12); }
-}
 @keyframes redresse {
     from { opacity: 0.5; transform: rotateY(var(--angle, -14deg)) rotateX(8deg) translateY(30px) scale(0.95); }
 }
 @keyframes tampon {
     from { opacity: 0; transform: rotate(-14deg) scale(1.9); }
 }
-@keyframes glisse {
-    from { transform: translateY(-9%); }
-    to { transform: translateY(9%); }
-}
 @supports (animation-timeline: view()) {
     .arrive { animation: arrive linear backwards; animation-timeline: view(); animation-range: entry 0% entry 30%; }
     .redresse { animation: redresse ease-out backwards; animation-timeline: view(); animation-range: entry 0% cover 28%; }
-    .glisse { animation: glisse linear both; animation-timeline: view(); }
-}
-
-@keyframes defile {
-    to { transform: translateX(-50%); }
 }
 
 @keyframes pose {

@@ -19,9 +19,17 @@ function troupe(): Personne[] {
     for (const z of [-1, 0.6, 2.2]) for (const x of [-11, -9, -7]) if (++place !== 6) gens.push(eleve(place, { x, z: z + 0.62, y: 0.16, pose: 'assis', regard: face }));
     gens.push({ x: -7.7, z: -2.2, y: 0.16, pose: 'tableau', regard: -0.35, haut: '#f6b91a', bas: '#2b2f3f', peau: peaux[0], taille: 1.3 });
 
-    // Awa découvre sa note dans la cour, avec une amie
-    gens.push({ x: 3.75, z: 4.72, y: 0.09, pose: 'assis', regard: 0.25, haut: '#ffffff', bas: '#2f69c7', peau: peaux[2], fille: true, taille: 1.05 });
-    gens.push({ x: 4.45, z: 4.72, y: 0.09, pose: 'assis', regard: -0.35, haut: '#ffffff', bas: '#2f69c7', peau: peaux[1], fille: true, taille: 1.05 });
+    // Deux amies sur un banc
+    gens.push(eleve(1, { x: 3.75, z: 4.72, y: 0.09, pose: 'assis', regard: 0.25 }), eleve(3, { x: 4.45, z: 4.72, y: 0.09, pose: 'assis', regard: -0.35 }));
+
+    // La direction regarde la cour depuis la galerie, tablette en main
+    gens.push({ x: 0.1, z: -4.45, y: 2.34, pose: 'telephone', regard: 0.25, haut: '#2b2f3f', bas: '#2b2f3f', peau: peaux[0], taille: 1.35 });
+
+    // La caisse reçoit deux familles
+    gens.push({ x: -8.2, z: 5.2, y: 0.14, pose: 'debout', regard: face / 2, haut: '#f6b91a', bas: '#2b2f3f', peau: peaux[3], fille: true, taille: 1.3 });
+    gens.push({ x: -6.2, z: 5.3, pose: 'debout', regard: -face / 2, haut: '#3c9d6d', bas: '#2b2f3f', peau: peaux[1], taille: 1.35 });
+    gens.push({ x: -4.9, z: 5, pose: 'debout', regard: -face / 2 + 0.2, haut: '#e9695c', bas: '#7b3f8c', peau: peaux[2], fille: true, taille: 1.3 });
+    gens.push(eleve(4, { x: -4.7, z: 5.9, pose: 'debout', regard: -face / 2 - 0.3, sac: '#ffc91f' }));
 
     // Le secrétariat reçoit un parent
     gens.push({ x: 9, z: -1, y: 0.16, pose: 'debout', regard: 0.1, haut: '#e9695c', bas: '#2b2f3f', peau: peaux[2], fille: true, taille: 1.25 });

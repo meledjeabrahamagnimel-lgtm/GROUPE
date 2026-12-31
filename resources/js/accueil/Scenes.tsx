@@ -1,7 +1,6 @@
 import { Check, FileText, Folder, Image as Dessin, MapPin, Printer, School } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Avatar } from '@/elements/Affichage';
-import { Graphique } from '@/elements/Graphiques';
 import { Icone } from '@/elements/Icone';
 import { useScene } from './mouvement';
 
@@ -36,54 +35,6 @@ function Ecran({ chemin, icone, droite = false, children }: { chemin: [string, s
 
 const apparait = (oui: boolean) => `transition duration-300 ${oui ? '' : 'translate-y-2 opacity-0'}`;
 const carte = 'rounded-2xl bg-white p-4 shadow-carte md:p-5';
-
-/** Un dessin qui ressemble à un QR code. Il ne mène nulle part. */
-function CodeExemple() {
-    const plein = (x: number, y: number) => {
-        const coin = [[0, 0], [14, 0], [0, 14]].find(([a, b]) => x >= a && x < a + 7 && y >= b && y < b + 7);
-        if (!coin) return (x * 7 + y * 13 + x * y * 5) % 11 < 5;
-        const [i, j] = [x - coin[0], y - coin[1]];
-        return i === 0 || i === 6 || j === 0 || j === 6 || (i > 1 && i < 5 && j > 1 && j < 5);
-    };
-    return (
-        <svg viewBox="-1 -1 23 23" className="w-full" aria-hidden>
-            {Array.from({ length: 441 }, (_, n) => [n % 21, Math.floor(n / 21)]).map(([x, y]) => plein(x, y) && <rect key={`${x}-${y}`} x={x} y={y} width="1.03" height="1.03" />)}
-        </svg>
-    );
-}
-
-const presents = ['Traoré Awa', 'Koné Issouf', 'Aka Déborah', 'Sylla Moussa', 'Bamba Ismaël'];
-
-export function ScenePresence() {
-    const [ref, n] = useScene<HTMLDivElement>(8);
-    return (
-        <Ecran chemin={['Présence', 'Appel du jour']} icone="appel">
-            <div ref={ref} role="img" aria-label="Exemple : les élèves scannent le code, le dernier est marqué absent et sa famille est prévenue" className="grid gap-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
-                <div className={`${carte} text-center max-sm:mx-auto max-sm:w-48`}>
-                    <CodeExemple />
-                    <b className="mt-3 block">6e1, salle B12</b>
-                    <span className="text-[0.8rem] text-gris">Ouvert encore {Math.max(10 - n, 0)} min</span>
-                </div>
-                <ul className={carte}>
-                    {presents.map((nom, i) => {
-                        const absent = i === 4;
-                        const vu = absent ? n > 5 : n > i;
-                        return (
-                            <li key={nom} className="flex items-center gap-3 border-b border-trait py-2 last:border-0">
-                                <Avatar nom={nom} />
-                                <span className="flex-1">{nom}</span>
-                                <span className={`rounded-md px-2 py-0.5 text-[0.8rem] font-semibold ${apparait(vu)} ${absent ? 'bg-rose-pale text-danger' : 'bg-vert-pale text-vert'}`}>{absent ? 'Absent' : 'Présent'}</span>
-                            </li>
-                        );
-                    })}
-                    <li className={`mt-2 flex items-center gap-2 rounded-lg bg-vif-pale px-3 py-2 font-medium text-or-texte ${apparait(n > 6)}`}>
-                        <Icone nom="messages" className="size-4" /> Famille Bamba prévenue
-                    </li>
-                </ul>
-            </div>
-        </Ecran>
-    );
-}
 
 const matieres: [string, string, number, string][] = [
     ['Français', '13,50', 4, '54,00'],
@@ -176,34 +127,6 @@ export function SceneDossier() {
                         </li>
                     ))}
                 </ul>
-            </div>
-        </Ecran>
-    );
-}
-
-const paiements = [
-    ['Coulibaly Fatou', 'Wave', '85 000 F'],
-    ['Aka Déborah', 'Espèces', '60 000 F'],
-    ['Ouattara Salimata', 'Orange Money', '120 000 F'],
-];
-
-export function SceneScolarite() {
-    const [ref, n] = useScene<HTMLDivElement>(4, 600);
-    return (
-        <Ecran chemin={['Finances', 'Scolarité']} icone="argent" droite>
-            <div className={carte}>
-                <Graphique titre="Scolarité depuis la rentrée" forme="courbe" etiquettes={['sept.', 'oct.', 'nov.', 'déc.', 'janv.']} series={[{ nom: 'Attendu, en millions', valeurs: [55, 97, 127, 154, 179.6] }, { nom: 'Encaissé', valeurs: [52.4, 91.1, 115.2, 135, 149.1] }]} />
-            </div>
-            <div ref={ref} aria-label="Exemple : trois paiements reçus" role="img" className={`${carte} mt-4 py-2`}>
-                {paiements.map(([nom, moyen, montant], i) => (
-                    <div key={nom} className={`flex items-center gap-3 border-b border-trait py-2.5 last:border-0 ${apparait(n > i)}`}>
-                        <Avatar nom={nom} />
-                        <p className="flex-1 leading-snug">
-                            {nom} <span className="block text-[0.8rem] text-gris">{moyen}</span>
-                        </p>
-                        <b className="tabular-nums text-vert">{montant}</b>
-                    </div>
-                ))}
             </div>
         </Ecran>
     );

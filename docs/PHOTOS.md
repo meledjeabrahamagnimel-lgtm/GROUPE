@@ -9,7 +9,6 @@ Photos prises sur Unsplash. Leur licence permet l'usage commercial gratuit : htt
 | equipe | Ninthgrid | https://unsplash.com/photos/wW-2WGAPoDA |
 | etudiante | Oluwaseyi Akinlolu | https://unsplash.com/photos/dPQBwZ6d-NU |
 | enseignante | Emmanuel Ikwuegbu | https://unsplash.com/photos/VC6MGt9ZoBA |
-| parent | Good Faces | https://unsplash.com/photos/DavJROC1lBM |
 | mains | Emmanuel Ikwuegbu | https://unsplash.com/photos/M-4lFg1Xfag |
 
 À faire avant la mise en ligne : les remplacer par des photos d'écoles clientes, avec l'accord écrit des parents.

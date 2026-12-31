@@ -5,13 +5,14 @@ import {
 } from 'three';
 import { creerPersonnages } from './personnages';
 
-/** Étapes de la journée : place de la caméra, point regardé, couleur du ciel, force du soleil. */
-const etapes = [
+/** Lieux de la visite : place de la caméra, point regardé, couleur du ciel, force du soleil, place du repère. */
+const lieux = [
     { oeil: [27, 20.5, 34.5], vise: [0, 0, 0], ciel: '#ffcb47', soleil: 1.9 },
-    { oeil: [6.4, 5.2, 19.5], vise: [0, 1.2, 6], ciel: '#ffd873', soleil: 2 },
-    { oeil: [-3.6, 4.9, 7.2], vise: [-8.9, 0.9, -0.8], ciel: '#d9ecff', soleil: 2.1 },
-    { oeil: [6.1, 2.2, 9.3], vise: [4.1, 0.95, 4.6], ciel: '#d3ebfb', soleil: 2.1 },
-    { oeil: [4.2, 4.6, 8], vise: [9.3, 0.95, -0.6], ciel: '#e3f1ff', soleil: 2 },
+    { oeil: [6.4, 5.2, 19.5], vise: [0, 1.2, 6], ciel: '#ffd873', soleil: 2, repere: [0, 3.5, 7.6] },
+    { oeil: [-1.2, 5, 3.4], vise: [-8.6, 1, -1], ciel: '#d9ecff', soleil: 2.1, repere: [-9, 2.7, -3.3] },
+    { oeil: [2, 4.1, 4.2], vise: [0.1, 3.3, -5], ciel: '#d3ebfb', soleil: 2.1, repere: [0, 5, -3.7] },
+    { oeil: [4.2, 4.6, 8], vise: [9.3, 0.95, -0.6], ciel: '#e3f1ff', soleil: 2, repere: [9.6, 2.7, -3.3] },
+    { oeil: [-1.4, 3.7, 11], vise: [-7.4, 1.2, 5], ciel: '#e3f1ff', soleil: 2.1, repere: [-8.8, 2.9, 5.2] },
     { oeil: [42.6, 3.4, 8.2], vise: [40, 0.95, -0.4], ciel: '#262b5c', soleil: 0.35 },
 ] as const;
 
@@ -100,10 +101,22 @@ function decor() {
     bloc([0.1, 0.2, 0.1], [8.2, 1.08, 0], '#2b2f3f');
     for (let i = 0; i < 4; i++) bloc([0.6, 0.06, 0.45], [9.5, 1.05 + i * 0.07, 0.05], i % 2 ? '#ffffff' : '#ffd600', [0, i * 0.12, 0]);
 
+    // La caisse, dans la cour
+    bloc([3.2, 0.14, 3], [-8.8, 0.07, 5.2], '#e9dcc3');
+    bloc([0.18, 2.4, 3], [-10.3, 1.2, 5.2], '#fffaf0');
+    bloc([3.2, 2.4, 0.18], [-8.8, 1.2, 3.8], '#fffaf0');
+    bloc([3.2, 1, 0.18], [-8.8, 0.5, 6.6], '#2f69c7');
+    bloc([0.5, 1, 2.8], [-7.3, 0.5, 5.2], '#2f69c7');
+    bloc([0.8, 0.08, 3], [-7.3, 1.04, 5.2], '#d9974f');
+    bloc([0.12, 2.4, 0.12], [-7.2, 1.2, 6.6], '#ffffff');
+    bloc([3.7, 0.18, 3.5], [-8.7, 2.5, 5.2], '#f6b91a');
+    bloc([0.06, 0.45, 0.6], [-7.45, 1.4, 4.5], '#2b2f3f');
+    bloc([0.3, 0.12, 0.4], [-7.2, 1.14, 5.9], '#3c9d6d');
+
     // Mât, bancs et arbres
     tubes.push({ t: [0.07, 5.4, 0.07], p: [3.4, 2.7, 1.2], c: '#ffffff' });
     for (const x of [-4, 4]) bloc([1.7, 0.12, 0.45], [x, 0.4, 4.6], '#b57a45'), bloc([1.4, 0.35, 0.2], [x, 0.18, 4.6], '#8f5f34');
-    for (const [x, z, h] of [[-12.4, 6, 1.1], [12.4, 5.9, 1.2], [-4.6, 6.1, 0.8], [7.6, 6.3, 0.75], [11.4, -7.6, 1.3], [-11.6, -7.4, 1.4]]) {
+    for (const [x, z, h] of [[-12.4, 6, 1.1], [12.4, 5.9, 1.2], [7.6, 6.3, 0.75], [11.4, -7.6, 1.3], [-11.6, -7.4, 1.4]]) {
         tubes.push({ t: [0.16, h * 1.6, 0.16], p: [x, h * 0.8, z], c: '#8f5f34' });
         boules.push({ t: [h, h * 0.9, h], p: [x, h * 2, z], c: '#5fae5a' }, { t: [h * 0.7, h * 0.65, h * 0.7], p: [x + h * 0.55, h * 1.75, z + 0.35], c: '#74c069' });
     }
@@ -141,7 +154,7 @@ function decor() {
     };
 }
 
-function enseigne(texte: string) {
+function enseigne(texte: string, largeur: number, place: Piece['p'], tourne = 0) {
     const toile = document.createElement('canvas');
     toile.width = 768;
     toile.height = 128;
@@ -155,8 +168,9 @@ function enseigne(texte: string) {
     c.fillText(texte, 384, 68, 720);
     const texture = new CanvasTexture(toile);
     texture.colorSpace = SRGBColorSpace;
-    const panneau = new Mesh(new PlaneGeometry(4.6, 0.76), new MeshLambertMaterial({ map: texture }));
-    panneau.position.set(0, 2.9, 7.82);
+    const panneau = new Mesh(new PlaneGeometry(largeur, largeur / 6), new MeshLambertMaterial({ map: texture }));
+    panneau.position.set(...place);
+    panneau.rotation.y = tourne;
     return panneau;
 }
 
@@ -203,9 +217,11 @@ function car() {
     return groupe;
 }
 
-export type Ecole3D = { avancer: (p: number) => void; animer: (oui: boolean) => void; detruire: () => void };
+export type Repere = { x: number; y: number };
+export type Ecole3D = { aller: (lieu: number) => void; animer: (oui: boolean) => void; detruire: () => void };
 
-export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean): Ecole3D {
+/** « suivre » reçoit la place des repères à l'écran, à chaque image de la vue d'ensemble. */
+export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean, suivre: (reperes: (Repere | null)[]) => void): Ecole3D {
     const petit = innerWidth < 768;
     const rendu = new WebGLRenderer({ canvas: toile, antialias: true, powerPreference: 'low-power' });
     rendu.setPixelRatio(Math.min(devicePixelRatio, petit ? 1.5 : 1.75));
@@ -213,7 +229,7 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
     rendu.shadowMap.type = PCFShadowMap;
 
     const scene = new Scene();
-    const ciel = new Color(etapes[0].ciel);
+    const ciel = new Color(lieux[0].ciel);
     scene.background = ciel;
     const brume = new Fog(ciel, 45, 90);
     scene.fog = brume;
@@ -230,7 +246,7 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
     const { mailles, vitres } = decor();
     const gens = creerPersonnages();
     const bulles = [
-        { image: bulle('Reçu', '75 000 F'), place: [39.6, 2.25, -0.35], scene: 5 },
+        { image: bulle('Reçu', '75 000 F'), place: [39.6, 2.25, -0.35], lieu: 6 },
     ];
     // Les notes partent du professeur vers chaque élève.
     const cibles = [-1, 0.6, 2.2].flatMap((z) => [-11, -9, -7].map((x) => [x, z + 0.4]));
@@ -246,50 +262,55 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
         drapeau.add(bande);
     });
     drapeau.position.set(3.4, 4.85, 1.2);
-    scene.add(...mailles, ...gens.mailles, bus, drapeau, enseigne(nom), notes, lampe, ...bulles.map((b) => b.image));
+    scene.add(...mailles, ...gens.mailles, bus, drapeau, enseigne(nom, 4.6, [0, 2.9, 7.82]), enseigne('CAISSE', 2.7, [-6.83, 2.62, 5.2], Math.PI / 2), enseigne('DIRECTION', 2.1, [0, 4.1, -5.1]), notes, lampe, ...bulles.map((b) => b.image));
 
-    let voulu = 0;
-    let actuel = 0;
+    const pose = (n: number) => {
+        const l = lieux[n];
+        return { oeil: new Vector3(...l.oeil), vise: new Vector3(...l.vise), ciel: new Color(l.ciel), soleil: l.soleil as number, accueil: n ? 0 : 1 };
+    };
+    let lieu = 0;
+    let depart = pose(0);
+    let arrivee = pose(0);
+    const ici = pose(0);
+    let trajet = 1;
     let temps = 0;
     let avant = 0;
     let boucle = 0;
     let recul = 1;
+    let large = 1;
     let bureau = true;
-    const [oeil, oeilB, vise, viseB, teinteA, teinteB] = [new Vector3(), new Vector3(), new Vector3(), new Vector3(), new Color(), new Color()];
+    const point = new Vector3();
 
     const dessiner = () => {
-        const x = MathUtils.clamp(actuel, 0, 1) * (etapes.length - 1);
-        const i = Math.min(Math.floor(x), etapes.length - 2);
-        // Un arrêt sur chaque scène, puis un déplacement doux vers la suivante.
-        const f = MathUtils.smootherstep(x - i, 0.2, 0.85);
-        const [e, s] = [etapes[i], etapes[i + 1]];
+        const f = MathUtils.smootherstep(trajet, 0, 1);
+        ici.oeil.lerpVectors(depart.oeil, arrivee.oeil, f);
+        ici.vise.lerpVectors(depart.vise, arrivee.vise, f);
+        ici.ciel.lerpColors(depart.ciel, arrivee.ciel, f);
+        ici.soleil = MathUtils.lerp(depart.soleil, arrivee.soleil, f);
+        ici.accueil = MathUtils.lerp(depart.accueil, arrivee.accueil, f);
 
-        oeil.fromArray(e.oeil).lerp(oeilB.fromArray(s.oeil), f);
-        vise.fromArray(e.vise).lerp(viseB.fromArray(s.vise), f);
-        oeil.y += Math.sin(f * Math.PI) * 2.5;
-        oeil.x += Math.sin(temps * 0.25) * 0.5;
-        camera.position.copy(oeil).sub(vise).multiplyScalar(recul).add(vise);
-        camera.lookAt(vise);
+        camera.position.copy(ici.oeil);
+        camera.position.y += Math.sin(f * Math.PI) * 2.5;
+        camera.position.x += Math.sin(temps * 0.25) * 0.5;
+        camera.position.sub(ici.vise).multiplyScalar(recul * MathUtils.lerp(1, large, ici.accueil)).add(ici.vise);
+        camera.lookAt(ici.vise);
 
         // La scène laisse la place au texte : à droite sur ordinateur, en bas puis en haut sur téléphone.
         const { clientWidth: l, clientHeight: h } = toile;
-        const accueil = 1 - MathUtils.smoothstep(x, 0.2, 0.85);
-        if (bureau) camera.setViewOffset(l, h, -l * MathUtils.lerp(0.17, 0.2, accueil), 0, l, h);
-        else camera.setViewOffset(l, h, 0, h * MathUtils.lerp(0.17, -0.27, accueil), l, h);
+        if (bureau) camera.setViewOffset(l, h, -l * MathUtils.lerp(0.17, 0.2, ici.accueil), 0, l, h);
+        else camera.setViewOffset(l, h, 0, h * MathUtils.lerp(0.2, -0.16, ici.accueil), l, h);
 
-        teinteA.set(e.ciel).lerp(teinteB.set(s.ciel), f);
-        ciel.copy(teinteA);
-        const force = MathUtils.lerp(e.soleil, s.soleil, f);
-        const nuit = MathUtils.clamp((1.8 - force) / 1.4, 0, 1);
-        soleil.intensity = force;
-        soleil.position.set(MathUtils.lerp(16, -14, actuel), MathUtils.lerp(20, 13, nuit), 14);
+        ciel.copy(ici.ciel);
+        const nuit = MathUtils.clamp((1.8 - ici.soleil) / 1.4, 0, 1);
+        soleil.intensity = ici.soleil;
+        soleil.position.set(MathUtils.lerp(12, -14, nuit), MathUtils.lerp(20, 13, nuit), 14);
         hemisphere.intensity = 1.35 - nuit * 0.75;
         vitres.emissiveIntensity = nuit * 1.1;
 
         lampe.intensity = nuit * 16;
         gens.placer(temps);
-        bulles.forEach(({ image, place, scene: numero }, n) => {
-            image.visible = Math.abs(x - numero) < 0.45;
+        bulles.forEach(({ image, place, lieu: numero }, n) => {
+            image.visible = lieu === numero && trajet > 0.6;
             image.position.set(place[0], place[1] + Math.sin(temps * 2 + n) * 0.05, place[2]);
         });
         cibles.forEach(([cx, cz], n) => {
@@ -306,6 +327,14 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
         bus.visible = Math.abs(bus.position.x) < 12.4;
         drapeau.rotation.y = Math.sin(temps * 1.6) * 0.22 - 0.2;
         rendu.render(scene, camera);
+        if (lieu === 0 || trajet < 1)
+            suivre(
+                lieux.map((d) => {
+                    if (!('repere' in d)) return null;
+                    point.fromArray(d.repere).project(camera);
+                    return { x: ((point.x + 1) / 2) * l, y: ((1 - point.y) / 2) * h };
+                }),
+            );
     };
 
     const tour = (t: number) => {
@@ -313,7 +342,7 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
         const ecart = Math.min((t - avant) / 1000, 0.05);
         avant = t;
         temps += ecart;
-        actuel += (voulu - actuel) * (1 - Math.exp(-ecart * 7));
+        trajet = Math.min(trajet + ecart / 1.5, 1);
         dessiner();
     };
 
@@ -322,8 +351,10 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
         if (!l || !h) return;
         rendu.setSize(l, h, false);
         camera.aspect = l / h;
-        bureau = l >= 768;
+        bureau = l >= 1024;
         recul = camera.aspect < 1.5 ? Math.min(1.5 / camera.aspect, 2.1) * (bureau ? 1 : 0.92) : 1.06;
+        // Vue d'ensemble : l'école rétrécit sur les petits ordinateurs pour ne pas passer sous le titre.
+        large = bureau ? MathUtils.clamp(1400 / l, 1.07, 1.4) : 1;
         // La brume suit le recul de la caméra, sinon l'école s'efface sur téléphone.
         brume.near = 45 * recul;
         brume.far = 90 * recul;
@@ -333,12 +364,12 @@ export function creerEcole(toile: HTMLCanvasElement, nom: string, fixe: boolean)
     taille.observe(toile);
 
     return {
-        avancer: (p) => {
-            voulu = p;
-            if (fixe) {
-                actuel = p;
-                dessiner();
-            }
+        aller: (n) => {
+            lieu = n;
+            depart = { ...ici, oeil: ici.oeil.clone(), vise: ici.vise.clone(), ciel: ici.ciel.clone() };
+            arrivee = pose(n);
+            trajet = fixe ? 1 : 0;
+            if (fixe) dessiner();
         },
         animer: (oui) => {
             cancelAnimationFrame(boucle);
